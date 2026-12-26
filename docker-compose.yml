@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: watermark-backend
     ports:
-      - "5051:5050"
+      - "127.0.0.1:5051:5050"
     restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1
@@ -22,7 +22,7 @@ services:
       dockerfile: Dockerfile
     container_name: watermark-frontend
     ports:
-      - "8081:80"
+      - "127.0.0.1:8081:80"
     restart: unless-stopped
     networks:
       - watermark-network

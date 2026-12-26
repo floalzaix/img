@@ -12,6 +12,8 @@ RUN npm run build --configuration=production
 
 FROM nginx:alpine
 
+WORKDIR /app
+
 COPY --from=build /app/dist /usr/share/nginx/html
 
 RUN rm /etc/nginx/conf.d/default.conf
